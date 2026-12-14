@@ -1,0 +1,137 @@
+{
+ "features": [
+  "log_lag1",
+  "growth_lag1",
+  "is_kota",
+  "kode_kabupaten_kota"
+ ],
+ "best_params": {
+  "Random Forest": {
+   "n_estimators": 200,
+   "max_depth": 8,
+   "min_samples_leaf": 2
+  },
+  "XGBoost": {
+   "n_estimators": 300,
+   "max_depth": 2,
+   "learning_rate": 0.1
+  }
+ },
+ "tuning": [
+  {
+   "model": "Random Forest",
+   "best_params": {
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 2
+   },
+   "cv_mae": 71749.54988389683
+  },
+  {
+   "model": "XGBoost",
+   "best_params": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "learning_rate": 0.1
+   },
+   "cv_mae": 69033.19864511846
+  }
+ ],
+ "holdout": {
+  "Baseline (naive: tahun lalu)": {
+   "MAE": 58987.379074074066,
+   "RMSE": 111024.14130826034,
+   "R2": 0.9096462280281477,
+   "MAPE": 53.84573038967946
+  },
+  "Random Forest": {
+   "MAE": 76934.43606799692,
+   "RMSE": 133430.4964879194,
+   "R2": 0.8694966542753161,
+   "MAPE": 66.96493685818135
+  },
+  "XGBoost": {
+   "MAE": 84729.03708733196,
+   "RMSE": 136422.38003791732,
+   "R2": 0.8635785422796347,
+   "MAPE": 72.8533966260086
+  }
+ },
+ "per_year": {
+  "2021": {
+   "Baseline": {
+    "MAE": 98745.03296296296,
+    "RMSE": 152338.70341124316,
+    "R2": 0.8192480103855022,
+    "MAPE": 90.16497459638873
+   },
+   "Random Forest": {
+    "MAE": 125389.73773423293,
+    "RMSE": 180062.62271024584,
+    "R2": 0.747471894943506,
+    "MAPE": 116.65349286232698
+   },
+   "XGBoost": {
+    "MAE": 126265.87121360113,
+    "RMSE": 178340.91526226178,
+    "R2": 0.7522780106592694,
+    "MAPE": 123.5025868602222
+   }
+  },
+  "2022": {
+   "Baseline": {
+    "MAE": 19229.725185185187,
+    "RMSE": 38021.56426890414,
+    "R2": 0.9899875700480689,
+    "MAPE": 17.52648618297018
+   },
+   "Random Forest": {
+    "MAE": 44044.812909277076,
+    "RMSE": 78100.76600059365,
+    "R2": 0.9577535601336634,
+    "MAPE": 18.50737849596377
+   },
+   "XGBoost": {
+    "MAE": 86371.9889480992,
+    "RMSE": 157111.66056871688,
+    "R2": 0.8290392684650243,
+    "MAPE": 32.97597030982436
+   }
+  }
+ },
+ "importance": {
+  "Random Forest": {
+   "log_lag1": 0.334066913893399,
+   "growth_lag1": 0.5432825543439538,
+   "is_kota": 0.004353485353413048,
+   "kode_kabupaten_kota": 0.11829704640923405
+  },
+  "XGBoost": {
+   "log_lag1": 0.3918010890483856,
+   "growth_lag1": 0.4012916088104248,
+   "is_kota": 0.0,
+   "kode_kabupaten_kota": 0.20690730214118958
+  }
+ },
+ "n_train": 161,
+ "n_test": 54,
+ "n_all": 215,
+ "corr": {
+  "produksi_padi": {
+   "produksi_padi": 1.0,
+   "produksi_padi_ladang": 0.614,
+   "produktivitas_padi2": 0.29
+  },
+  "produksi_padi_ladang": {
+   "produksi_padi": 0.614,
+   "produksi_padi_ladang": 1.0,
+   "produktivitas_padi2": 0.099
+  },
+  "produktivitas_padi2": {
+   "produksi_padi": 0.29,
+   "produksi_padi_ladang": 0.099,
+   "produktivitas_padi2": 1.0
+  }
+ },
+ "best_model": "Random Forest"
+}
